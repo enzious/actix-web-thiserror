@@ -4,7 +4,6 @@ use std::iter::Peekable;
 use proc_macro::TokenStream;
 use proc_macro2::{token_stream::IntoIter, TokenTree};
 use quote::quote;
-use quote::ToTokens as _;
 use syn::parse::Parser;
 use syn::DeriveInput;
 
@@ -246,12 +245,12 @@ pub fn derive_response_error(input: TokenStream) -> TokenStream {
       if !(x.path().segments.len() == 1 && x.path().segments.first()?.ident == "response") {
         return None;
       }
-      let proc_macro2::TokenTree::Group(group) = x.into_token_stream().into_iter().next()? else {
+      let syn::Meta::List(list) = x.meta else {
         return None;
       };
       let ident_assigns =
         syn::punctuated::Punctuated::<syn::ExprAssign, syn::Token![,]>::parse_terminated
-          .parse(group.stream().into())
+          .parse2(list.tokens)
           .unwrap()
           .into_iter()
           .filter_map(|x| {
