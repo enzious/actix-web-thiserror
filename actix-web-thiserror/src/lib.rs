@@ -8,10 +8,10 @@
 //! A crate that extends the [thiserror] crate functionality to automatically
 //! return a proper [actix-web] response.
 //!
-//! ## Documentation
-//!
-//! - [API Documentation](https://docs.rs/actix-web-thiserror)
-//!
+#![cfg_attr(
+  not(docsrs),
+  doc = "## Documentation\n\n- [API Documentation](https://docs.rs/actix-web-thiserror)\n"
+)]
 //! ## Error definition
 //! ```rust
 //! use actix_web_thiserror::ResponseError;
