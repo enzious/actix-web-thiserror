@@ -61,4 +61,4 @@ Apr 23 02:19:35.211 ERROR Response error: invalid image format
 
 [thiserror]: https://docs.rs/thiserror
 [actix-web]: https://docs.rs/actix-web
-[response_transform]: crate::ResponseTransform
+[response_transform]: https://docs.rs/actix-web-thiserror/latest/actix_web_thiserror/trait.ResponseTransform.html

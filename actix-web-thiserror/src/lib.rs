@@ -51,7 +51,7 @@
 //! The `reason` is a string that may be given to the client in some form to explain
 //! the error, if appropriate. Here it is as an enum that can be localized.
 //!
-//! **Note:** This response has been formatted by a [`ResponseTransform`][response_transform].
+//! **Note:** This response has been formatted by a [`ResponseTransform`].
 //!
 //! ```json
 //! {
@@ -72,7 +72,6 @@
 //!
 //! [thiserror]: https://docs.rs/thiserror
 //! [actix-web]: https://docs.rs/actix-web
-//! [response_transform]: crate::ResponseTransform
 
 use std::sync::Arc;
 
