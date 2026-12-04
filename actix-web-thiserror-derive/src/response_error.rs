@@ -65,7 +65,7 @@ pub fn derive_response_error(input: TokenStream) -> TokenStream {
                   {
                     panic!(
                       "Invalid #[response] options: next token: {:?}",
-                      &tokens.next()
+                      tokens.next()
                     );
                   }
 
@@ -115,7 +115,7 @@ pub fn derive_response_error(input: TokenStream) -> TokenStream {
                     }
 
                     _ => {
-                      panic!("Unknown #[response] option: {}", &ident);
+                      panic!("Unknown #[response] option: {}", ident);
                     }
                   }
                 }
@@ -127,7 +127,7 @@ pub fn derive_response_error(input: TokenStream) -> TokenStream {
               _ => None,
             }) {
               Some(',') | None => {}
-              Some(token) => panic!("Invalid #[response] options: at token {:?}", &token),
+              Some(token) => panic!("Invalid #[response] options: at token {:?}", token),
             }
           }
         }
@@ -376,14 +376,10 @@ fn get_ident_stream(tokens: &mut Peekable<IntoIter>) -> Option<proc_macro2::Toke
         ident_fragments.push(tokens.next().expect("should exist"));
 
         if !match tokens.next() {
-          Some(TokenTree::Punct(punct)) => {
-            if punct.as_char() == ':' {
-              ident_fragments.push(TokenTree::Punct(punct));
+          Some(TokenTree::Punct(punct)) if punct.as_char() == ':' => {
+            ident_fragments.push(TokenTree::Punct(punct));
 
-              true
-            } else {
-              false
-            }
+            true
           }
           _ => false,
         } {
