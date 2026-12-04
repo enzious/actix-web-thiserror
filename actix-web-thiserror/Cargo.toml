@@ -12,7 +12,7 @@ readme = "crates-io.md"
 documentation = "https://docs.rs/actix-web-thiserror"
 
 [dependencies]
-actix-web = "4.3.1"
+actix-web = { version = "4.3.1", default-features = false }
 actix-web-thiserror-derive = { version = "0.2.7", path = "../actix-web-thiserror-derive" }
 arc-swap = "1.6.0"
 lazy_static = "1.4.0"
